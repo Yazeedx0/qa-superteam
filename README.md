@@ -332,7 +332,15 @@ and "evidence before claims". QA Superteam is an independent implementation for
 quality engineering; see [NOTICE.md](NOTICE.md). Multi-agent installs use the open
 [`skills`](https://github.com/vercel-labs/skills) installer and the
 [Agent Skills](https://agentskills.io) format.
+## Star History
 
+<a href="https://www.star-history.com/?repos=yazeedx0%2Fqa-superteam&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yazeedx0/qa-superteam&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=yazeedx0/qa-superteam&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=yazeedx0/qa-superteam&type=date&legend=top-left" />
+ </picture>
+</a>
 ## License
 
 [MIT](LICENSE) © 2026 Yazeedx0 and QA Superteam contributors.
