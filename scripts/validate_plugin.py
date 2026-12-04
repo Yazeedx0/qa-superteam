@@ -211,7 +211,7 @@ def validate_manifests(rep: Report) -> None:
         rep.err("skills/using-qa-superteam/scripts", "bundled qast runtime is out of date: run python3 scripts/sync_skill_runtime.py")
 
 
-DIRECTORY_EXT = {".md", ".txt", ".json", ".yaml", ".yml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+DIRECTORY_EXT = {".md", ".txt", ".json", ".yaml", ".yml"}
 DIRECTORY_BARE = {"LICENSE"}
 DIRECTORY_REFUSED_NAMES = {"claude.md", "claude.local.md", "agents.md"}
 DIRECTORY_REFUSED_DIRS = {"bin", "hooks", "node_modules", ".claude", "egress"}
@@ -241,7 +241,7 @@ def validate_directory_edition(rep: Report) -> None:
         if p.name.lower() in DIRECTORY_REFUSED_NAMES:
             rep.err(str(rel), "CLAUDE.md / AGENTS.md style files are refused")
         if p.suffix.lower() not in DIRECTORY_EXT and p.name not in DIRECTORY_BARE:
-            rep.err(str(rel), "file type refused (only Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO images are accepted)")
+            rep.err(str(rel), "file type refused (only Markdown, text, JSON and YAML; no images or fonts, the directory takes the icon separately)")
             continue
         data = p.read_bytes()
         if data.startswith(b"#!"):
@@ -253,16 +253,6 @@ def validate_directory_edition(rep: Report) -> None:
                 rep.err(str(rel), "not UTF-8")
             if b"\x00" in data:
                 rep.err(str(rel), "contains a NUL byte")
-    icon = base / ".claude-plugin" / "icon.png"
-    if not icon.exists():
-        rep.err("plugins/qa-superteam/.claude-plugin/icon.png", "missing icon (square PNG, 512-2048 px, under 2 MB)")
-    else:
-        import struct
-
-        raw = icon.read_bytes()
-        w, h = struct.unpack(">II", raw[16:24]) if raw[:8] == b"\x89PNG\r\n\x1a\n" else (0, 0)
-        if w != h or not 512 <= w <= 2048 or len(raw) >= 2 * 1024 * 1024:
-            rep.err("plugins/qa-superteam/.claude-plugin/icon.png", f"icon must be a square PNG of 512-2048 px under 2 MB (got {w}x{h}, {len(raw)} bytes)")
     manifest = base / ".claude-plugin" / "plugin.json"
     try:
         edition = json.loads(manifest.read_text())

@@ -4,7 +4,8 @@
 The plugin directory accepts hooks, bin/ launchers, scripts, TOML and package files only from
 Verified organizations. The full plugin (this repository's root) needs all of them: the `qast`
 runtime, the qa-guard hook and the bundled copies. This edition is what an unverified publisher can
-submit: instructions only (skills, agents, README, license, icon), generated from the same sources
+submit: instructions only (skills, agents, README, license; no images or fonts: the directory
+takes the icon separately), generated from the same sources
 so the two never drift. `qast` becomes an optional, separately installed runtime.
 
     python3 scripts/build_directory_plugin.py          # write plugins/qa-superteam/
@@ -140,7 +141,6 @@ def expected() -> dict[Path, bytes]:
     plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
     plugin["description"] = DESCRIPTION
     files[OUT / ".claude-plugin" / "plugin.json"] = (json.dumps(plugin, indent=2, ensure_ascii=False) + "\n").encode()
-    files[OUT / ".claude-plugin" / "icon.png"] = (ROOT / ".claude-plugin" / "icon.png").read_bytes()
     files[OUT / "LICENSE"] = (ROOT / "LICENSE").read_bytes()
     n_skills = sum(1 for p in (ROOT / "skills").iterdir() if (p / "SKILL.md").exists())
     n_agents = len(list((ROOT / "agents").glob("*.md")))
