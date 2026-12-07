@@ -212,7 +212,6 @@ def validate_manifests(rep: Report) -> None:
 
 
 DIRECTORY_EXT = {".md", ".txt", ".json", ".yaml", ".yml"}
-DIRECTORY_BARE = {"LICENSE"}
 DIRECTORY_REFUSED_NAMES = {"claude.md", "claude.local.md", "agents.md"}
 DIRECTORY_REFUSED_DIRS = {"bin", "hooks", "node_modules", ".claude", "egress"}
 DIRECTORY_SAFE_PATH = re.compile(r"[A-Za-z0-9._/-]+")
@@ -240,13 +239,13 @@ def validate_directory_edition(rep: Report) -> None:
             rep.err(str(rel), "path has a character or name not every computer keeps")
         if p.name.lower() in DIRECTORY_REFUSED_NAMES:
             rep.err(str(rel), "CLAUDE.md / AGENTS.md style files are refused")
-        if p.suffix.lower() not in DIRECTORY_EXT and p.name not in DIRECTORY_BARE:
-            rep.err(str(rel), "file type refused (only Markdown, text, JSON and YAML; no images or fonts, the directory takes the icon separately)")
+        if p.suffix.lower() not in DIRECTORY_EXT:
+            rep.err(str(rel), "file type refused (only .md, .txt, .json, .yaml and .yml; no images, fonts or extensionless files such as LICENSE)")
             continue
         data = p.read_bytes()
         if data.startswith(b"#!"):
             rep.err(str(rel), "starts with #! (script)")
-        if p.suffix.lower() in (".md", ".txt", ".json", ".yaml", ".yml") or p.name in DIRECTORY_BARE:
+        if p.suffix.lower() in (".md", ".txt", ".json", ".yaml", ".yml"):
             try:
                 data.decode("utf-8")
             except UnicodeDecodeError:
@@ -260,6 +259,8 @@ def validate_directory_edition(rep: Report) -> None:
     except (OSError, json.JSONDecodeError) as e:
         rep.err("plugins/qa-superteam/.claude-plugin/plugin.json", str(e))
         return
+    if not edition.get("license"):
+        rep.err("plugins/qa-superteam/.claude-plugin/plugin.json", "license field required (the edition ships no LICENSE file)")
     for key in ("name", "version"):
         if edition.get(key) != full.get(key):
             rep.err("plugins/qa-superteam/.claude-plugin/plugin.json", f"{key} differs from the full plugin ({edition.get(key)!r} vs {full.get(key)!r})")

@@ -30,4 +30,5 @@ change application code unless you authorize it.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT (`license` in `.claude-plugin/plugin.json`). Copyright (c) 2026 Yazeedx0 and QA Superteam
+contributors. Full text: https://github.com/Yazeedx0/qa-superteam/blob/main/LICENSE
