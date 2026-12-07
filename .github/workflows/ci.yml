@@ -40,7 +40,10 @@ jobs:
         run: |
           npm install -g @anthropic-ai/claude-code
           claude plugin validate . --strict || claude plugin validate .
-          claude plugin validate plugins/qa-superteam --profile directory --strict
+          claude plugin validate plugins/qa-superteam --profile directory
+          # Strict, except ICON_MISSING: the edition ships no icon on purpose (see the script).
+          claude plugin validate plugins/qa-superteam --profile directory --strict --json > "$RUNNER_TEMP/directory.json" || true
+          python3 scripts/check_directory_report.py "$RUNNER_TEMP/directory.json"
 
   unit:
     name: Unit tests (Python ${{ matrix.python }})
