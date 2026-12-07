@@ -6,6 +6,8 @@ description: Use when a failure's cause is unclear or a bug report needs an evid
 # Bug investigation
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -57,11 +59,11 @@ limitation, and do not guess the outcome.
 2. **Fix the oracle.** Quote the requirement section that defines the expected result. No source -> the expectation is `assumed`; an ambiguous source -> record the ambiguity (`qast run note --kind assumption`) and ask - not a defect claim.
 3. **Reproduce.** `qast reproduce --test <id> --times 3`:
    - `consistent` -> continue;
-   - `intermittent` -> follow [references/flakiness-triage.md](references/flakiness-triage.md); the finding's derived status will be INCONCLUSIVE; never call it a confirmed defect;
+   - `intermittent` -> follow [references/flakiness-triage.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-bug-investigation/references/flakiness-triage.md); the finding's derived status will be INCONCLUSIVE; never call it a confirmed defect;
    - `not-reproduced` -> compare the environment in both executions (python, tool versions, git head, dirty flag), run the test in its original context (whole file / suite) for order dependence; still passing -> NOT_REPRODUCED with what was tried;
    - `blocked` -> report why and what would unblock it.
    No test exists yet (bug report)? Write the smallest executable reproduction first: a pytest test under `permissions.test_dir` with `write_tests = true`, otherwise a probe in `.qa-superteam/runs/<run-id>/probes/`; run it with `qast exec`, then `qast reproduce --test <its node id>`. UI bugs: drop screenshots/traces into `$QAST_ARTIFACT_DIR` so they become evidence.
-4. **Minimize** ([references/minimization.md](references/minimization.md)): shrink inputs and steps until removing anything makes the failure disappear; find the boundary value where the outcome flips. Record each variant as `qast exec ... --label "min/<n>"`; stop after 10 variants.
+4. **Minimize** ([references/minimization.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-bug-investigation/references/minimization.md)): shrink inputs and steps until removing anything makes the failure disappear; find the boundary value where the outcome flips. Record each variant as `qast exec ... --label "min/<n>"`; stop after 10 variants.
 5. **Classify** with evidence:
    - *product defect* - the product violates the quoted requirement under realistic conditions;
    - *test defect* - wrong expectation (contradicts the source), broken setup, order dependence on another test, randomness or timing in the test itself;
@@ -70,7 +72,7 @@ limitation, and do not guess the outcome.
    - *not a defect* - misread or out-of-scope requirement.
 6. **Isolate and hypothesize.** Localize with read-only means: stack trace, logs, `git log -p -- <file>`, `git blame -L`. Each root-cause idea is a hypothesis with a confidence. It may be `confirmed: true` only when an execution demonstrates it (a variant that toggles the suspected condition flips the outcome) and its `evidence_ids` are attached. Toggle conditions through inputs, configuration or test doubles - never by editing application code. `git bisect run` only when the user explicitly asks, inside a disposable worktree under the run directory (details in minimization.md).
 7. **Severity** from the active policy's `[severity_definitions]` (config `[policy] path`, default `../using-qa-superteam/scripts/policies/default.toml`). Severity is the impact if users hit it, not how likely or how hard to fix; name the definition clause you matched. Pick the category honestly - security and data-integrity block at lower severities, which is the point.
-8. **Record** product defects (including INCONCLUSIVE flaky ones) with `qast finding add --file - <<'EOF'` following [references/bug-report-template.md](references/bug-report-template.md): `execution_ids` (failing executions), `evidence_ids`, `test_identifiers` exactly as passed to `qast reproduce` (this links the reproduction to the derived status), `requirement_ids`, minimal `inputs`, `environment_notes`, `hypotheses`, `reported_by` = your agent name. Read the derived status it prints. Test defects, environment problems and flaky tests whose cause is in the test are recorded as findings with `category: "other"`, `severity: "info"` and a title starting `Test defect:` or `Environment:` (with the failing `test_identifiers`, evidence ids and a proposed fix in `summary`) - this triages the failure for the gate (`R-UNTRIAGED-FAILURES`) without ever blocking, and keeps it visible in the report. Never give such a finding a product severity.
+8. **Record** product defects (including INCONCLUSIVE flaky ones) with `qast finding add --file - <<'EOF'` following [references/bug-report-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-bug-investigation/references/bug-report-template.md): `execution_ids` (failing executions), `evidence_ids`, `test_identifiers` exactly as passed to `qast reproduce` (this links the reproduction to the derived status), `requirement_ids`, minimal `inputs`, `environment_notes`, `hypotheses`, `reported_by` = your agent name. Read the derived status it prints. Test defects, environment problems and flaky tests whose cause is in the test are recorded as findings with `category: "other"`, `severity: "info"` and a title starting `Test defect:` or `Environment:` (with the failing `test_identifiers`, evidence ids and a proposed fix in `summary`) - this triages the failure for the gate (`R-UNTRIAGED-FAILURES`) without ever blocking, and keeps it visible in the report. Never give such a finding a product severity.
 9. **Hand off.** High/critical findings go to `qa-verification` by a different agent (`qa-superteam:independent-verification-engineer`). Never verify your own finding.
 
 ## Stop when
@@ -106,6 +108,6 @@ limitation, and do not guess the outcome.
 
 ## References
 
-- [references/bug-report-template.md](references/bug-report-template.md) - finding JSON and human-readable report
-- [references/flakiness-triage.md](references/flakiness-triage.md) - order dependence, time, randomness, shared state, async waits
-- [references/minimization.md](references/minimization.md) - input/step minimization, boundary search, read-only isolation, bisect in a worktree
+- [references/bug-report-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-bug-investigation/references/bug-report-template.md) - finding JSON and human-readable report
+- [references/flakiness-triage.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-bug-investigation/references/flakiness-triage.md) - order dependence, time, randomness, shared state, async waits
+- [references/minimization.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-bug-investigation/references/minimization.md) - input/step minimization, boundary search, read-only isolation, bisect in a worktree

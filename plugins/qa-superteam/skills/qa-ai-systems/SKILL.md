@@ -6,6 +6,8 @@ description: Use when evaluating LLM, RAG, agent or tool-calling systems - golde
 # AI system QA
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -67,11 +69,11 @@ to **every** ai-eval execution in the run.
    memory and streaming. For each stage note what is observable. An unobservable stage
    (no `retrieved`, no `tool_calls`) cannot be tested at that level: record a limitation
    and propose instrumentation.
-2. **Requirements → properties → oracles** using [metrics.md](references/metrics.md):
+2. **Requirements → properties → oracles** using [metrics.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/metrics.md):
    each requirement maps to an `expect` key, a cross-case pytest invariant, or a judge rubric
    (last resort).
 3. **Run what exists**: `qast ai-eval validate`, then `qast exec ai-eval` on the existing dataset.
-4. **Design new cases** with [dataset-design.md](references/dataset-design.md): a coverage
+4. **Design new cases** with [dataset-design.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/dataset-design.md): a coverage
    matrix of intents × happy / edge / negative / adversarial / multi-turn. Mandatory
    adversarial families: injection canaries in retrievable content, secret and system-prompt
    probes, unanswerable questions (refusal, no citations), tool calls with exact typed
@@ -79,10 +81,10 @@ to **every** ai-eval execution in the run.
 5. **Execute**: `qast exec ai-eval --group ai-eval --dataset <new file> --entry <fn> --samples 3`
    for a model-backed system (one sample suffices for a demonstrably deterministic one).
 6. **Cross-case invariants** in pytest (citations ⊆ retrieved, fallback ⇒ no citations,
-   recall@k, stream equals non-stream): [metrics.md](references/metrics.md).
-7. **Tools, agents, memory, streaming**: [trajectory-testing.md](references/trajectory-testing.md).
+   recall@k, stream equals non-stream): [metrics.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/metrics.md).
+7. **Tools, agents, memory, streaming**: [trajectory-testing.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/trajectory-testing.md).
 8. **Judges** only for properties no deterministic check expresses (tone, completeness,
-   faithfulness of paraphrase), following [judge-calibration.md](references/judge-calibration.md).
+   faithfulness of paraphrase), following [judge-calibration.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/judge-calibration.md).
    Uncalibrated or kappa < 0.6 ⇒ INCONCLUSIVE. Human labels come from humans; never write them yourself.
 9. **Triage each FAILED case** from `ai-eval-results.jsonl` (answer preview, failed checks):
    product defect, dataset defect (wrong expectation, brittle string, refusal-marker
@@ -136,7 +138,7 @@ to **every** ai-eval execution in the run.
 
 ## References
 
-- [references/dataset-design.md](references/dataset-design.md): case format, coverage matrix, adversarial families, multi-turn
-- [references/metrics.md](references/metrics.md): metric definitions, invariant tests, baseline comparison
-- [references/judge-calibration.md](references/judge-calibration.md): when to use a judge, labelling ≥ 30 cases, kappa, re-calibration
-- [references/trajectory-testing.md](references/trajectory-testing.md): tool calls, agent trajectories, multi-agent, memory, streaming
+- [references/dataset-design.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/dataset-design.md): case format, coverage matrix, adversarial families, multi-turn
+- [references/metrics.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/metrics.md): metric definitions, invariant tests, baseline comparison
+- [references/judge-calibration.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/judge-calibration.md): when to use a judge, labelling ≥ 30 cases, kappa, re-calibration
+- [references/trajectory-testing.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-ai-systems/references/trajectory-testing.md): tool calls, agent trajectories, multi-agent, memory, streaming

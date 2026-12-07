@@ -11,7 +11,8 @@ QA-Superteam-specific contracts:
 * agents: frontmatter, no plugin-ignored fields, only qa-lead may delegate, HANDOFF contract
 * hooks: JSON valid and referenced scripts exist and are executable
 * directory edition (plugins/qa-superteam): in sync with skills/ + agents/, and only file types the plugin
-  directory accepts from unverified organizations (no hooks, bin/, scripts, TOML, package files)
+  directory accepts from unverified organizations (no hooks, bin/, scripts, TOML, package files,
+  images, fonts or extensionless files) and at most 500 KiB of text
 * evals: every skill has >= 1 behavioral scenario with known check types and fixtures
 * hygiene: no developer-machine paths, no empty directories
 """
@@ -229,6 +230,9 @@ def validate_directory_edition(rep: Report) -> None:
     if out.returncode != 0:
         rep.err("plugins/qa-superteam", "out of date with skills/ and agents/: run python3 scripts/build_directory_plugin.py")
     rep.checked += 1
+    size = sum(p.stat().st_size for p in base.rglob("*") if p.is_file())
+    if size > 500 * 1024:
+        rep.err("plugins/qa-superteam", f"{size} bytes of text; the directory accepts at most 500 KiB from unverified organizations")
     for p in sorted(base.rglob("*")):
         rel = p.relative_to(ROOT)
         if p.is_dir():

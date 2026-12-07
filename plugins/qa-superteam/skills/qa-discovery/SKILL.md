@@ -6,6 +6,8 @@ description: Use when starting QA on an unfamiliar repository or before planning
 # QA discovery
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -50,7 +52,7 @@ Everything else is reading: Read, Grep, Glob and read-only `git log` / `git show
 1. **Resume check.** `qast run status`. If `profile` is recorded and HEAD has not moved, reuse it.
 2. **Capabilities.** `qast doctor`. Write down runnable levels ("pytest yes, Playwright browser yes, axe no, hypothesis no"). A missing capability is a future BLOCKED, never a reason to drop a risk silently.
 3. **Baseline profile.** `qast discover`. `observed/high` facts are starting facts, `inferred/medium` are leads to confirm by reading, `inferred/low` (file names only) are hints. Copy every `UNKNOWN:` line into your question list.
-4. **Read in a fixed order**, budget ~40 files: README → requirement/journey docs listed as `documentation` facts → manifests and config → entry points → routing/handlers → data model and migrations → auth module → integration clients → `conftest.py`/fixtures and test files → CI workflows. Stack-specific targets: [references/stack-checklists.md](references/stack-checklists.md). Tracing without running: [references/reading-code-statically.md](references/reading-code-statically.md).
+4. **Read in a fixed order**, budget ~40 files: README → requirement/journey docs listed as `documentation` facts → manifests and config → entry points → routing/handlers → data model and migrations → auth module → integration clients → `conftest.py`/fixtures and test files → CI workflows. Stack-specific targets: [references/stack-checklists.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-discovery/references/stack-checklists.md). Tracing without running: [references/reading-code-statically.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-discovery/references/reading-code-statically.md).
 5. **Fill nine dimensions**, each with facts or an explicit unknown:
 
    | Dimension | Capture |
@@ -118,5 +120,5 @@ Questions: Q1 <question> — decides <testing decision>
 
 ## References
 
-- [references/stack-checklists.md](references/stack-checklists.md): what to read and grep for in Python/FastAPI, Django, Node/React and any other stack, plus AI components.
-- [references/reading-code-statically.md](references/reading-code-statically.md): tracing workflows, trust boundaries, data rules, tests and CI without executing code; the evidence ladder for confidence.
+- [references/stack-checklists.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-discovery/references/stack-checklists.md): what to read and grep for in Python/FastAPI, Django, Node/React and any other stack, plus AI components.
+- [references/reading-code-statically.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-discovery/references/reading-code-statically.md): tracing workflows, trust boundaries, data rules, tests and CI without executing code; the evidence ladder for confidence.

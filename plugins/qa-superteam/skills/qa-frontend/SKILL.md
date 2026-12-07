@@ -6,6 +6,8 @@ description: Use when testing browser journeys with Playwright - end-to-end flow
 # QA frontend / browser testing
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -47,9 +49,9 @@ Do not use when:
 
 1. **Existing browser suite first, once per run** (`--group existing-suite` via the profile's suggestion; reuse the run's execution if `qast run status` already shows one). Read its failures before adding tests; classify environment failures separately (see flakiness reference).
 2. **List journeys** from requirements/journey docs (else infer from the UI, label `inferred`). Mark the business-essential ones for `critical-journeys`.
-3. **Build the matrix** per journey from [references/journey-matrix.md](references/journey-matrix.md): happy path, per-field validation, **recovery after an error in the same page session**, dependent-field re-validation, navigation, persistence and corrupted state, network failure and retry, double submit, money shown vs sent, 375 px, RTL/locales, console errors. Skip rows only with a reason. Check what the existing suite already covers.
-4. **Harness:** reuse the project's server/page fixtures; add only what is missing under `test_dir` (server on a free port with a readiness deadline, context per test, screenshot + trace on failure into `$QAST_ARTIFACT_DIR`, named after the node id). Python: [references/playwright-python-patterns.md](references/playwright-python-patterns.md); Node: [references/playwright-ts-patterns.md](references/playwright-ts-patterns.md).
-5. **Write tests** with role/label/test-id locators, web-first assertions and network control (`page.route` abort/fulfill/hold). Oracles quote the requirement. [references/selectors-and-flakiness.md](references/selectors-and-flakiness.md) lists what to avoid. `write_tests = false` ⇒ record the cases as `proposed` with code and oracle.
+3. **Build the matrix** per journey from [references/journey-matrix.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-frontend/references/journey-matrix.md): happy path, per-field validation, **recovery after an error in the same page session**, dependent-field re-validation, navigation, persistence and corrupted state, network failure and retry, double submit, money shown vs sent, 375 px, RTL/locales, console errors. Skip rows only with a reason. Check what the existing suite already covers.
+4. **Harness:** reuse the project's server/page fixtures; add only what is missing under `test_dir` (server on a free port with a readiness deadline, context per test, screenshot + trace on failure into `$QAST_ARTIFACT_DIR`, named after the node id). Python: [references/playwright-python-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-frontend/references/playwright-python-patterns.md); Node: [references/playwright-ts-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-frontend/references/playwright-ts-patterns.md).
+5. **Write tests** with role/label/test-id locators, web-first assertions and network control (`page.route` abort/fulfill/hold). Oracles quote the requirement. [references/selectors-and-flakiness.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-frontend/references/selectors-and-flakiness.md) lists what to avoid. `write_tests = false` ⇒ record the cases as `proposed` with code and oracle.
 6. **Execute by area** with `qast exec` and the plan groups. Visual comparisons only against existing baselines with `--update-snapshots=none`.
 7. **Classify every non-PASS** using the screenshot/trace: product defect (UI wrong per requirement) vs test defect (selector, timing) vs environment (browser, server). Fix your own new tests at most twice; never edit existing tests.
 8. **Reproduce** product failures with `qast reproduce --times 3`; `intermittent` ⇒ INCONCLUSIVE until a deterministic reproduction exists.
@@ -88,7 +90,7 @@ Do not use when:
 
 ## References
 
-- [references/journey-matrix.md](references/journey-matrix.md): rows per journey, prioritisation, oracles from requirements.
-- [references/playwright-python-patterns.md](references/playwright-python-patterns.md): fixtures, failure evidence, recovery, network, 375 px, RTL, persistence, console errors.
-- [references/playwright-ts-patterns.md](references/playwright-ts-patterns.md): QA config in `test_dir`, journeys, projects for viewports/locales, visual regression rules.
-- [references/selectors-and-flakiness.md](references/selectors-and-flakiness.md): selector priority, waiting, isolation, retries, environment vs product failures.
+- [references/journey-matrix.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-frontend/references/journey-matrix.md): rows per journey, prioritisation, oracles from requirements.
+- [references/playwright-python-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-frontend/references/playwright-python-patterns.md): fixtures, failure evidence, recovery, network, 375 px, RTL, persistence, console errors.
+- [references/playwright-ts-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-frontend/references/playwright-ts-patterns.md): QA config in `test_dir`, journeys, projects for viewports/locales, visual regression rules.
+- [references/selectors-and-flakiness.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-frontend/references/selectors-and-flakiness.md): selector priority, waiting, isolation, retries, environment vs product failures.

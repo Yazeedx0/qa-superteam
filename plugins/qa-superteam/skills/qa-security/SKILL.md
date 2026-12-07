@@ -6,6 +6,8 @@ description: Use when testing or reviewing security - OWASP web/API/LLM risks, a
 # Security QA
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -60,7 +62,7 @@ use it only if the user agrees.
 
 1. **Threat model.** List entry points, assets, trust boundaries, roles and tenants; walk
    STRIDE per boundary and keep the top threats by probability × impact
-   ([threat-modeling-stride.md](references/threat-modeling-stride.md)). Add them as plan
+   ([threat-modeling-stride.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-security/references/threat-modeling-stride.md)). Add them as plan
    cases with oracles (`qa-test-design`).
 2. **Access matrix.** Resource × action × actor (owner, other user, other tenant, lower role,
    anonymous) → expected result (`2xx`, `404`, `403`, `401`). Source each cell as `observed`
@@ -69,7 +71,7 @@ use it only if the user agrees.
 4. **Triage** every candidate: attacker-controlled input? reachable in a shipped code path?
    mitigated elsewhere? runtime or dev dependency? Outcome: true positive needing proof,
    false positive (record the reason with `qast run note --kind decision`), or needs-info
-   ([scanner-triage.md](references/scanner-triage.md)).
+   ([scanner-triage.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-security/references/scanner-triage.md)).
 5. **Targeted inspection** of high-risk code: handlers that load by id without an
    owner/tenant filter, role checks per route and per method, request-body binding to
    models (privileged fields), raw SQL/shell/template strings, cookie and CSRF settings,
@@ -79,7 +81,7 @@ use it only if the user agrees.
    Django test client, Flask test client, supertest...) against an app built on a temporary
    database. Patterns: two-user BOLA, BFLA, mass assignment, auth negatives, cookie flags
    and CSRF, read-only injection payloads, data exposure, tenant isolation
-   ([security-test-patterns.md](references/security-test-patterns.md)). Every test has a
+   ([security-test-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-security/references/security-test-patterns.md)). Every test has a
    positive control (the owner succeeds) next to the negative assertion. FAILED = product
    behaviour wrong; ERROR = the test broke: fix the test, it is not a finding.
 7. **Reproduce** each FAILED proof: `qast reproduce --test <id> --times 3`. Intermittent ⇒
@@ -145,6 +147,6 @@ use it only if the user agrees.
 
 ## References
 
-- [references/security-test-patterns.md](references/security-test-patterns.md): BOLA, BFLA, mass assignment, auth, cookies, CSRF, injection, exposure, tenant isolation
-- [references/scanner-triage.md](references/scanner-triage.md): true/false positive criteria per scanner, CVSS-lite severity
-- [references/threat-modeling-stride.md](references/threat-modeling-stride.md): STRIDE sheet mapped to OWASP ids and test types
+- [references/security-test-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-security/references/security-test-patterns.md): BOLA, BFLA, mass assignment, auth, cookies, CSRF, injection, exposure, tenant isolation
+- [references/scanner-triage.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-security/references/scanner-triage.md): true/false positive criteria per scanner, CVSS-lite severity
+- [references/threat-modeling-stride.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-security/references/threat-modeling-stride.md): STRIDE sheet mapped to OWASP ids and test types

@@ -6,6 +6,8 @@ description: Use when selecting or running regression tests - chooses tests from
 # Regression testing
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -54,14 +56,14 @@ executions - report them; never substitute a lighter check and call it equivalen
 
 ## Method
 
-1. **Select by change.** `qast impact --base <ref>`. Read every selected test's reason (changed test, name match, import reference) and the list of changed source with no related tests. Widen per [references/selection-algorithm.md](references/selection-algorithm.md): callers of changed functions, whole component for money/auth/data-model signals, full suite for dependency or configuration changes.
+1. **Select by change.** `qast impact --base <ref>`. Read every selected test's reason (changed test, name match, import reference) and the list of changed source with no related tests. Widen per [references/selection-algorithm.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-regression/references/selection-algorithm.md): callers of changed functions, whole component for money/auth/data-model signals, full suite for dependency or configuration changes.
 2. **Select by history.** List earlier runs (`qast run list`), scan their executions for FAILED/ERROR/INCONCLUSIVE results and their findings for test identifiers and regression tests (scripts in selection-algorithm.md). Keep tests that still exist; skip probes under `.qa-superteam/`.
 3. **Select confirmed-defect regression tests**: the `regression_test` or `test_identifiers` of CONFIRMED findings in earlier runs, plus any test named after a finding id (`test_f_<id>_...`).
 4. **Record the plan** when this run feeds a release decision: one case per selected test in group `regression` (`origin: "existing"`, `test_ref`, `oracle`, the selection reason). If the run already has a plan, add the cases to it and record with `--supersede`. Only plan tests expected to pass; a red test for a still-open defect belongs to its finding, not the plan (a failing planned `regression` case blocks the gate).
 5. **Run in order of information per minute**: changed tests and defect regression tests -> impact-selected tests -> historical failures (all with `--group regression`), then the **full existing suite** with `--group existing-suite` - mandatory every time, even when everything selected passed. Tests QA added in this run (untracked files) do not belong to the existing suite: exclude them from that execution (pytest `--ignore=<file>`) and run them under `regression`.
-6. **Compare with the previous comparable run** per test identifier ([references/comparing-runs.md](references/comparing-runs.md)): NEW FAILURE -> `qa-bug-investigation`; NOW PASSING -> `qast reproduce --times 3` before calling it fixed; STILL FAILING -> link the existing finding; NOT RUN NOW -> coverage lost, never a pass; UNSTABLE -> flaky handling below.
+6. **Compare with the previous comparable run** per test identifier ([references/comparing-runs.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-regression/references/comparing-runs.md)): NEW FAILURE -> `qa-bug-investigation`; NOW PASSING -> `qast reproduce --times 3` before calling it fixed; STILL FAILING -> link the existing finding; NOT RUN NOW -> coverage lost, never a pass; UNSTABLE -> flaky handling below.
 7. **Flaky tests**: show intermittency with `qast reproduce`, report counts and executions, and propose quarantine options (owner, ticket, expiry). Quarantining is a human decision: never add skip/xfail markers, deselect the test, retry until green, or drop it from the suite. A flaky failure in a mandatory group stays a failure for the gate.
-8. **Preserve regression tests for CONFIRMED findings** ([references/regression-test-template.md](references/regression-test-template.md)): with `write_tests = true`, add one focused test per finding under `permissions.test_dir`, named after the finding id, asserting the *required* behaviour; run it - it must FAIL now for the defect's reason (not ERROR), and will pass after the fix. Without `write_tests`, put the full test (path, code, oracle) in the summary as a proposal.
+8. **Preserve regression tests for CONFIRMED findings** ([references/regression-test-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-regression/references/regression-test-template.md)): with `write_tests = true`, add one focused test per finding under `permissions.test_dir`, named after the finding id, asserting the *required* behaviour; run it - it must FAIL now for the defect's reason (not ERROR), and will pass after the fix. Without `write_tests`, put the full test (path, code, oracle) in the summary as a proposal.
 
 ## Stop when
 
@@ -94,6 +96,6 @@ executions - report them; never substitute a lighter check and call it equivalen
 
 ## References
 
-- [references/selection-algorithm.md](references/selection-algorithm.md) - change, history and defect selection, widening rules, scripts
-- [references/regression-test-template.md](references/regression-test-template.md) - finding-named regression test, red-now/green-after checks
-- [references/comparing-runs.md](references/comparing-runs.md) - per-test status comparison between two runs
+- [references/selection-algorithm.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-regression/references/selection-algorithm.md) - change, history and defect selection, widening rules, scripts
+- [references/regression-test-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-regression/references/regression-test-template.md) - finding-named regression test, red-now/green-after checks
+- [references/comparing-runs.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-regression/references/comparing-runs.md) - per-test status comparison between two runs

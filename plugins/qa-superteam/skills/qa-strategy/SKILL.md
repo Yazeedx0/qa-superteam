@@ -6,6 +6,8 @@ description: Use when deciding what to test and how deeply - refines qast risk i
 # QA strategy (risk-based)
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -35,7 +37,7 @@ Do not use when:
 | Command | Use |
 |---|---|
 | `qast impact --base <ref> [--head <ref>]` | diff modes, before `qast risk`: changed files, signals, selected tests, changed source without tests |
-| `qast risk [--supersede]` | deterministic baseline (`references/risk-model.md`) |
+| `qast risk [--supersede]` | deterministic baseline ([`references/risk-model.md`](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-strategy/references/risk-model.md)) |
 | `qast schema RiskRegister --template` | JSON shape |
 | `qast record risks --file <run dir>/drafts/risks.json --supersede` | store the refined register; the baseline moves to `history/` |
 | `qast doctor` | what can execute; a risk that needs a missing tool is planned as BLOCKED, not dropped |
@@ -46,7 +48,7 @@ Do not use when:
 
 1. **Baseline.** Diff modes: `qast impact --base <ref>`, then `qast risk`. Full audit: `qast risk`. The baseline is one risk per top-level component, scored from path names only.
 2. **Split into testable risk items**, one per critical workflow, invariant or failure mode ("fee rounding at boundaries", "cross-user read of orders", "replay with the same idempotency key"). Keep a baseline id when an item maps to it; number new items after the highest id. Fill `paths` and `related_requirements`.
-3. **Score with the anchored rubric** in [references/scoring-rubric.md](references/scoring-rubric.md): seven factors with value, rationale and basis; probability and impact by its aggregation rules; `score = probability × impact`; `level` by band (≥ 20 critical, 12–19 high, 6–11 medium, ≤ 5 low). `qast record risks` rejects a record whose `level` does not match its band.
+3. **Score with the anchored rubric** in [references/scoring-rubric.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-strategy/references/scoring-rubric.md): seven factors with value, rationale and basis; probability and impact by its aggregation rules; `score = probability × impact`; `level` by band (≥ 20 critical, 12–19 high, 6–11 medium, ≤ 5 low). `qast record risks` rejects a record whose `level` does not match its band.
 4. **Evidence for factors:** failure history from `git log --oneline -n 50 -- <paths>` (fix, revert, hotfix commits), skip/xfail markers and findings in this run; churn from `git log --since=<window> --name-only --format=`; coverage weakness from what existing tests assert, never from test file counts. No history available: value 2, basis `assumed`.
 5. **Explain every change from the baseline** in the risk's `assumptions` ("baseline P3×I4 → P4×I5: complexity 5, money movement per REQ-3.2").
 6. **Planning attributes, not score:** execution cost 1–3 and regression likelihood per item (rubric). They order the work and pick durable `regression` tests. Never move probability or impact because a test is cheap or expensive.
@@ -117,5 +119,5 @@ BLOCKED by tooling: <level> — <missing capability from qast doctor>
 
 ## References
 
-- [references/scoring-rubric.md](references/scoring-rubric.md): anchored 1–5 factor definitions, aggregation, level bands, planning attributes, worked example.
-- `references/risk-model.md`: how `qast risk` computes the baseline, and where the register is used.
+- [references/scoring-rubric.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-strategy/references/scoring-rubric.md): anchored 1–5 factor definitions, aggregation, level bands, planning attributes, worked example.
+- [`references/risk-model.md`](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-strategy/references/risk-model.md): how `qast risk` computes the baseline, and where the register is used.

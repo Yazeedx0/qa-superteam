@@ -6,6 +6,8 @@ description: Use when an API or service contract may have changed - diffs OpenAP
 # QA contracts
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -37,7 +39,7 @@ Do not use when:
 ## Tools
 
 - `qast impact --base <ref>`: changed files with risk signals (contract files, routes, models).
-- Diffs recorded as executions: `qast exec command --group contract --label "contract-diff <kind>" -- <tool>`; tools only if installed: `oasdiff`, `buf`, `graphql-inspector`; otherwise the stdlib `openapi_diff.py` from [references/spec-comparison.md](references/spec-comparison.md). Never download tools through a package launcher unasked.
+- Diffs recorded as executions: `qast exec command --group contract --label "contract-diff <kind>" -- <tool>`; tools only if installed: `oasdiff`, `buf`, `graphql-inspector`; otherwise the stdlib `openapi_diff.py` from [references/spec-comparison.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-contracts/references/spec-comparison.md). Never download tools through a package launcher unasked.
 - Conformance: `qast exec pytest --group contract --label contract-<area> -- <tests>` (schemathesis if installed, else pytest + `jsonschema`), JS: `qast exec vitest|jest --group contract`.
 - `qast doctor` for `node`, `pytest`, `httpx`; check schemathesis/jsonschema with `<python> -c "import schemathesis"`. Missing tool ⇒ that check is BLOCKED; continue with the manual catalogue and say which checks were manual.
 
@@ -46,8 +48,8 @@ Do not use when:
 1. **Locate contracts and the base.** List spec files and generated contracts; confirm the base ref; run `qast impact --base <ref>` when diff-based.
 2. **Materialise BASE and HEAD documents** under `.qa-superteam/contracts/` (`git show <base>:<path>` for files; `git archive <base>` + generation for code-first specs). Generation failures are BLOCKED, not "no changes".
 3. **Diff with a tool through `qast exec command --group contract`** so the diff output is hashed evidence and a breaking change yields a FAILED result.
-4. **Classify every change** with [references/breaking-change-catalogue.md](references/breaking-change-catalogue.md): direction (request vs response), B/P/S level, and semantic changes the tool cannot see (units, meaning, ordering, pagination) found in the code diff.
-5. **Consumer impact** ([references/contract-testing.md](references/contract-testing.md), last section): find call sites, quote how they use each changed element, mark external consumers unknown, describe loud vs silent failure.
+4. **Classify every change** with [references/breaking-change-catalogue.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-contracts/references/breaking-change-catalogue.md): direction (request vs response), B/P/S level, and semantic changes the tool cannot see (units, meaning, ordering, pagination) found in the code diff.
+5. **Consumer impact** ([references/contract-testing.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-contracts/references/contract-testing.md), last section): find call sites, quote how they use each changed element, mark external consumers unknown, describe loud vs silent failure.
 6. **Intent check:** version bump, changelog, deprecation markers, migration notes. Intended and versioned ⇒ `qast run note --kind decision` with the citation; otherwise a finding.
 7. **Conformance tests on HEAD** (in-process, disposable DB, faked integrations): schemathesis if installed, else pytest validating real responses (success and error codes) against the documented schemas, including undocumented-status checks. `write_tests = false` ⇒ propose them.
 8. **Classify conformance failures:** server error (implementation), response/schema mismatch (spec or implementation: name which matches the requirements), spec looser than implementation (documentation defect). Convert schemathesis failures into deterministic pytest cases for `qast reproduce`.
@@ -83,6 +85,6 @@ Do not use when:
 
 ## References
 
-- [references/breaking-change-catalogue.md](references/breaking-change-catalogue.md): HTTP/OpenAPI/JSON Schema, GraphQL, protobuf, events; finding classification and severity.
-- [references/spec-comparison.md](references/spec-comparison.md): getting specs from git refs, generated specs, diff tools via qast, the stdlib `openapi_diff.py`.
-- [references/contract-testing.md](references/contract-testing.md): schemathesis and pytest + jsonschema conformance tests, pact verification, consumer impact analysis.
+- [references/breaking-change-catalogue.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-contracts/references/breaking-change-catalogue.md): HTTP/OpenAPI/JSON Schema, GraphQL, protobuf, events; finding classification and severity.
+- [references/spec-comparison.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-contracts/references/spec-comparison.md): getting specs from git refs, generated specs, diff tools via qast, the stdlib `openapi_diff.py`.
+- [references/contract-testing.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-contracts/references/contract-testing.md): schemathesis and pytest + jsonschema conformance tests, pact verification, consumer impact analysis.

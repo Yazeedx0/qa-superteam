@@ -6,6 +6,8 @@ description: Use when checking accessibility - axe-core scans of pages and app s
 # QA accessibility
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -37,7 +39,7 @@ Do not use when:
 
 - `qast doctor`: `axe-core` (from `node_modules/axe-core` or `QAST_AXE_PATH`), `playwright-python` with Chromium, `playwright-node`.
 - Page-level scans: `qast exec axe --group accessibility --target <url> [--target <url2>] [--viewport 375x812]`; static files as an absolute `file://` URL (`--target "file://$PWD/site/index.html"`). Runs WCAG 2.0/2.1 A/AA tags; violations ⇒ FAILED, `incomplete` ⇒ INCONCLUSIVE, per-rule passes ⇒ PASSED.
-- App states: axe injected in Playwright tests, results JSON written to `$QAST_ARTIFACT_DIR`: `qast exec pytest --group accessibility -- <file>` or `qast exec playwright --group accessibility -- <file>` ([references/playwright-axe-injection.md](references/playwright-axe-injection.md)).
+- App states: axe injected in Playwright tests, results JSON written to `$QAST_ARTIFACT_DIR`: `qast exec pytest --group accessibility -- <file>` or `qast exec playwright --group accessibility -- <file>` ([references/playwright-axe-injection.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-accessibility/references/playwright-axe-injection.md)).
 - axe-core missing ⇒ `qast exec axe` records **BLOCKED** ("axe-core not found"); report BLOCKED with the hint to install axe-core as a project dev dependency (see axe-core's own documentation) or set `QAST_AXE_PATH`. Do not install it unasked and do not replace the scan with your own reading of the HTML: code inspection may produce *suspected* issues, labelled as not verified. Browser missing ⇒ BLOCKED likewise.
 
 ## Method
@@ -48,9 +50,9 @@ Do not use when:
 4. **Scan interactive states** with Playwright + injected axe (add tag `wcag22aa` when the target is WCAG 2.2): reach the state with role/label locators, scan, save JSON named after the test, fail on violations per the project's target.
 5. **Keyboard and focus** (scripted): tab sequence follows logical order, everything operable by keyboard, no trap, focus moves to the new content on step changes when required, focus style changes on keyboard focus, Escape closes dialogs and restores focus.
 6. **Names, errors, status messages** (scripted): controls have names matching visible labels, errors linked via `aria-describedby` and `aria-invalid`, async messages in live regions, `html[lang]` and `dir` correct per locale.
-7. **Interpret** with [references/wcag-axe-mapping.md](references/wcag-axe-mapping.md): map each violation to its success criterion, confirm the node is real and user-facing (screenshot), assign severity by journey impact, group nodes sharing a root cause.
+7. **Interpret** with [references/wcag-axe-mapping.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-accessibility/references/wcag-axe-mapping.md): map each violation to its success criterion, confirm the node is real and user-facing (screenshot), assign severity by journey impact, group nodes sharing a root cause.
 8. **Record** findings (category `accessibility`) with state (URL + steps), viewport, locale, rule id, nodes, result JSON evidence id. `qast reproduce` for violations found in Playwright tests. High/critical ⇒ `qa-verification`.
-9. **Manual validation:** list every item of [references/manual-checklist.md](references/manual-checklist.md) not performed as "not automated / not verified" in a `qast run note --kind limitation`; record results the user supplies as notes or findings.
+9. **Manual validation:** list every item of [references/manual-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-accessibility/references/manual-checklist.md) not performed as "not automated / not verified" in a `qast run note --kind limitation`; record results the user supplies as notes or findings.
 
 ## Stop when
 
@@ -83,6 +85,6 @@ Do not use when:
 
 ## References
 
-- [references/wcag-axe-mapping.md](references/wcag-axe-mapping.md): which rules run, rule → WCAG 2.2 SC mapping, criteria needing scripted/manual checks, severity guidance.
-- [references/playwright-axe-injection.md](references/playwright-axe-injection.md): Python and TS axe injection writing JSON to `$QAST_ARTIFACT_DIR`, keyboard/focus tests, reflow and text-spacing approximations.
-- [references/manual-checklist.md](references/manual-checklist.md): screen reader, zoom/reflow, keyboard, motion, language, pointer; how to phrase results.
+- [references/wcag-axe-mapping.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-accessibility/references/wcag-axe-mapping.md): which rules run, rule → WCAG 2.2 SC mapping, criteria needing scripted/manual checks, severity guidance.
+- [references/playwright-axe-injection.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-accessibility/references/playwright-axe-injection.md): Python and TS axe injection writing JSON to `$QAST_ARTIFACT_DIR`, keyboard/focus tests, reflow and text-spacing approximations.
+- [references/manual-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-accessibility/references/manual-checklist.md): screen reader, zoom/reflow, keyboard, motion, language, pointer; how to phrase results.

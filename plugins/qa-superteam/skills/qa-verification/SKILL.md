@@ -6,6 +6,8 @@ description: Use when a recorded finding needs independent confirmation or rejec
 # Independent verification
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -53,13 +55,13 @@ INCONCLUSIVE (blocked) with the install hint in the rationale. Exit code 3 from
 
 1. **Independence.** Compare your identity with `reported_by`, and with who wrote and ran the original test. Same agent or session -> stop and hand over (above). Never choose a `--verifier` name to get past the check.
 2. **Read the claim against the source.** Open the cited requirement and quote it. Does the expected result follow from it, or is it inferred, ambiguous, out of scope ("planned", "out of scope for v1") or contradicted? Severity disagreements go into the rationale; the finding itself is write-once.
-3. **Audit the evidence** ([references/verification-checklist.md](references/verification-checklist.md)): `qast validate` for integrity; the linked executions exist and contain a FAILED result for the finding's test; the failure message matches the claimed actual; the test's assertion encodes the requirement (wrong constant, wrong units, wrong user or fixture, order or clock dependence = test bug). Reading code tells you where to look; it is never the verdict's evidence.
+3. **Audit the evidence** ([references/verification-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-verification/references/verification-checklist.md)): `qast validate` for integrity; the linked executions exist and contain a FAILED result for the finding's test; the failure message matches the claimed actual; the test's assertion encodes the requirement (wrong constant, wrong units, wrong user or fixture, order or clock dependence = test bug). Reading code tells you where to look; it is never the verdict's evidence.
 4. **Produce your own evidence.**
    - *Independent re-run*: `qast reproduce --test <id> --times 3` - new executions that are yours.
    - *Alternate oracle*: a different test of the same property - another input on the same side of the boundary, another layer (HTTP instead of function), or an invariant (totals conserved, record not visible). Write it under `permissions.test_dir` with `write_tests = true`, otherwise in `.qa-superteam/runs/<run-id>/probes/`; run it with `qast exec <adapter> --label "verify/<F-id>/<oracle>" -- <test>`.
    - No test linked to the finding (code-reading or scanner claim): the alternate oracle is the only route - build the smallest executable check of the claim.
    - Critical findings: use both methods when possible.
-5. **Decide** with [references/decision-table.md](references/decision-table.md), then record with `qast verify`, passing every execution id you ran (`--execution`, repeatable), your test ids for alternate oracles (`--test`), and a rationale that quotes the requirement, lists what you ran with result counts, and states why the verdict follows.
+5. **Decide** with [references/decision-table.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-verification/references/decision-table.md), then record with `qast verify`, passing every execution id you ran (`--execution`, repeatable), your test ids for alternate oracles (`--test`), and a rationale that quotes the requirement, lists what you ran with result counts, and states why the verdict follows.
 6. **If `qast verify` exits 3**, read each `✗` line - these are the gates for CONFIRMED:
    - *evidence integrity*: every referenced artifact exists with its recorded sha256;
    - *independent verifier*: `--verifier` differs from `reported_by`;
@@ -99,5 +101,5 @@ INCONCLUSIVE (blocked) with the install hint in the rationale. Exit code 3 from
 
 ## References
 
-- [references/verification-checklist.md](references/verification-checklist.md) - step-by-step checklist and rationale template
-- [references/decision-table.md](references/decision-table.md) - evidence pattern -> verdict and method
+- [references/verification-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-verification/references/verification-checklist.md) - step-by-step checklist and rationale template
+- [references/decision-table.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-verification/references/decision-table.md) - evidence pattern -> verdict and method

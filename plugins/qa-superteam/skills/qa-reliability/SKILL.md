@@ -6,6 +6,8 @@ description: Use when testing failure handling - timeouts, retries and idempoten
 # Reliability QA
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -60,7 +62,7 @@ process-level check is BLOCKED: record why and what would unblock it.
    timeout, refused, 5xx, 429 with `Retry-After`, malformed body, slow body, duplicate
    delivery, partial write, restart mid-operation): expected behaviour from the contract, or
    `assumed`. Rank by impact on invariants (money, data loss, user-visible outage).
-2. **Inspection pass** for hypotheses ([reliability-checklist.md](references/reliability-checklist.md)):
+2. **Inspection pass** for hypotheses ([reliability-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-reliability/references/reliability-checklist.md)):
    missing timeouts, unbounded or tight retry loops, retries of non-idempotent calls without
    an idempotency key, swallowed exceptions, check-then-act without a lock or transaction,
    non-atomic read-modify-write, `sleep`-based waiting. Hypotheses, not findings.
@@ -70,8 +72,8 @@ process-level check is BLOCKED: record why and what would unblock it.
 4. **Write tests whose oracle is an invariant**, not "no exception": attempts counted and
    capped, the same idempotency key on every retry, total backoff bounded, breaker
    short-circuits without touching the dependency, balance conserved, side effect applied
-   once ([fault-injection-patterns.md](references/fault-injection-patterns.md)).
-5. **Races** ([race-condition-patterns.md](references/race-condition-patterns.md)): release
+   once ([fault-injection-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-reliability/references/fault-injection-patterns.md)).
+5. **Races** ([race-condition-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-reliability/references/race-condition-patterns.md)): release
    threads together with a barrier, assert the invariant afterwards, and when a race is
    suspected, force the interleaving (pause between read and write) so the failure is
    deterministic instead of probabilistic.
@@ -124,6 +126,6 @@ process-level check is BLOCKED: record why and what would unblock it.
 
 ## References
 
-- [references/fault-injection-patterns.md](references/fault-injection-patterns.md): MockTransport, monkeypatch, fake clock, breaker, duplication, partial failure
-- [references/race-condition-patterns.md](references/race-condition-patterns.md): barrier tests, forced interleavings, idempotent retries under concurrency
-- [references/reliability-checklist.md](references/reliability-checklist.md): inspection and coverage checklist
+- [references/fault-injection-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-reliability/references/fault-injection-patterns.md): MockTransport, monkeypatch, fake clock, breaker, duplication, partial failure
+- [references/race-condition-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-reliability/references/race-condition-patterns.md): barrier tests, forced interleavings, idempotent retries under concurrency
+- [references/reliability-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-reliability/references/reliability-checklist.md): inspection and coverage checklist

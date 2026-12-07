@@ -14,6 +14,10 @@ design, static code and security review, bug-report analysis, report drafting, a
 specialist agents' judgment. Start with `/qa-superteam:full-audit`, `/qa-superteam:review-pr`,
 `/qa-superteam:test-feature` or ask for QA in plain words; the `using-qa-superteam` skill routes it.
 
+The skills' reference files (stack-specific patterns, templates, catalogues and worked examples)
+are not bundled, to keep this edition within the plugin directory's size limit. Each skill links
+to them in the project repository, and the full plugin there ships them.
+
 ## What needs the optional `qast` runtime
 
 Recorded test execution, evidence capture, independent verification of defects, run storage and

@@ -6,6 +6,8 @@ description: Use when designing new test cases - applies equivalence, boundary, 
 # QA test design
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -44,7 +46,7 @@ Do not use when:
 
 1. **Pick targets in risk order:** critical/high risks and critical invariants first; medium only for changed behaviour; low stays with the existing suite.
 2. **Inventory existing tests** per target: id, what it asserts, inputs, level. An existing test covers a case only if its assertion would fail when the requirement is violated. Executing code without asserting the outcome is not coverage.
-3. **Choose techniques by the shape of the behaviour** (worked examples: [references/techniques-worked-examples.md](references/techniques-worked-examples.md)):
+3. **Choose techniques by the shape of the behaviour** (worked examples: [references/techniques-worked-examples.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-test-design/references/techniques-worked-examples.md)):
 
    | Shape of the behaviour | `technique` |
    |---|---|
@@ -59,7 +61,7 @@ Do not use when:
    | confirmed defect | `regression`: exact failing input plus neighbours |
    | is this build usable at all | `smoke` |
 
-4. **Write the oracle before the steps:** exact status, exact value, persisted state, message, and what must not change. Expected values come from the requirement, computed by hand or by an independent model written from the spec; never by calling or copying the code under test. Oracle types and anti-patterns: [references/oracles.md](references/oracles.md).
+4. **Write the oracle before the steps:** exact status, exact value, persisted state, message, and what must not change. Expected values come from the requirement, computed by hand or by an independent model written from the spec; never by calling or copying the code under test. Oracle types and anti-patterns: [references/oracles.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-test-design/references/oracles.md).
 5. **Boundaries:** for each limit min−1, min, min+1, max−1, max, max+1, plus zero, negative, non-integer, empty, maximum length and unicode where the type allows. For rounding, values on both sides of each rounding step, including an exact half.
 6. **Negative partner:** every positive case on a critical/high target has at least one negative case (invalid, unauthorized, another user's resource, wrong state, duplicate).
 7. **Deduplicate.** Same requirement + same partition + same oracle as an existing test: reference that test (`origin: "existing"`, node id in `test_ref`) instead of adding one. Several values from one partition are one case with several `inputs`.
@@ -110,5 +112,5 @@ Proposed, not runnable now: <TC> — <why> — <what would enable it>
 
 ## References
 
-- [references/techniques-worked-examples.md](references/techniques-worked-examples.md): each technique applied to a fee calculation, a checkout flow, a retrieval function, an inventory invariant and a regression.
-- [references/oracles.md](references/oracles.md): specified, derived, metamorphic, differential, invariant, implicit and human oracles; anti-patterns and the "would it fail?" check.
+- [references/techniques-worked-examples.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-test-design/references/techniques-worked-examples.md): each technique applied to a fee calculation, a checkout flow, a retrieval function, an inventory invariant and a regression.
+- [references/oracles.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-test-design/references/oracles.md): specified, derived, metamorphic, differential, invariant, implicit and human oracles; anti-patterns and the "would it fail?" check.

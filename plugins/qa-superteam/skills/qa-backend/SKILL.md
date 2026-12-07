@@ -6,6 +6,8 @@ description: Use when testing APIs or services - authentication, authorization (
 # QA backend / API testing
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -39,7 +41,7 @@ Do not use when:
 ## Tools
 
 - `qast doctor`: `project-python`, `pytest`, `httpx`, `testcontainers`, `docker`, `node`, `vitest`/`jest`.
-- `qast exec pytest --group <g> --label <l> -- <tests>`; Node: `qast exec vitest|jest`; Go/JVM: `qast exec junit --report <xml> -- <cmd>` ([references/other-stacks.md](references/other-stacks.md)).
+- `qast exec pytest --group <g> --label <l> -- <tests>`; Node: `qast exec vitest|jest`; Go/JVM: `qast exec junit --report <xml> -- <cmd>` ([references/other-stacks.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-backend/references/other-stacks.md)).
 - `qast finding add --file`, `qast reproduce --test <id> --times 3`, `qast run note --kind limitation`.
 - Missing pytest/httpx/runner ⇒ the execution is BLOCKED: report the install hint, continue with analysis and `proposed` cases. No Docker ⇒ engine-specific cases are BLOCKED for that engine; label SQLite results as SQLite results.
 
@@ -47,8 +49,8 @@ Do not use when:
 
 1. **Existing suite first, once per run:** if `qast run status` shows no `existing-suite` execution yet, run the profile's `suggested_command` (it excludes `permissions.test_dir`); when delegated, the lead has already run it — reuse its results. Its failures are investigated before you add anything.
 2. **Inventory** routes, identity resolution, stores, transactions, jobs, caches, integrations, and map each endpoint to the requirements/invariants it must uphold. Read the requirements before the handlers, so the handlers do not become your oracle.
-3. **Rank endpoints by risk** (money, authorization, personal data, irreversible writes first) and walk [references/endpoint-checklist.md](references/endpoint-checklist.md) for each, turning gaps into cases with oracles.
-4. **Build the harness** from the project's fixtures, adding only what is missing: fresh app + temp DB per test, two real users created through the API, fakes for integrations via dependency overrides, a `raise_server_exceptions=False` client for error paths. Patterns: [references/fastapi-httpx-patterns.md](references/fastapi-httpx-patterns.md).
+3. **Rank endpoints by risk** (money, authorization, personal data, irreversible writes first) and walk [references/endpoint-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-backend/references/endpoint-checklist.md) for each, turning gaps into cases with oracles.
+4. **Build the harness** from the project's fixtures, adding only what is missing: fresh app + temp DB per test, two real users created through the API, fakes for integrations via dependency overrides, a `raise_server_exceptions=False` client for error paths. Patterns: [references/fastapi-httpx-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-backend/references/fastapi-httpx-patterns.md).
 5. **Design cases with named techniques:** two-actor authorization matrix (path/query/body ids, every method, list endpoints, mass assignment), authentication matrix, boundary values and type confusion, error-contract checks, idempotent replay (sequential, conflicting, cross-user, concurrent), barrier-synchronised concurrency with invariant checks, failure injection after the first write. Each rejection oracle includes "state unchanged".
 6. **Write, or probe and propose.** `write_tests = true`: files under `test_dir` with unique names (`test_qa_<area>.py`). Otherwise write self-contained probes in `<run dir>/probes/` (they never touch the project tree), execute them, and record the durable versions as `proposed` cases (code + oracle).
 7. **Execute per area** so evidence stays readable: `qast exec pytest --group <plan group> --label qa-backend-<area> -- tests/qa/test_qa_<area>.py`. Business-critical journeys use `critical-journeys`; API-schema checks belong to `qa-contracts` (`contract`).
@@ -88,6 +90,6 @@ Do not use when:
 
 ## References
 
-- [references/endpoint-checklist.md](references/endpoint-checklist.md): per-endpoint checklist from inventory to pagination.
-- [references/fastapi-httpx-patterns.md](references/fastapi-httpx-patterns.md): fixtures, BOLA, authn matrix, validation, idempotency, concurrency, failure injection, integrations, live targets.
-- [references/other-stacks.md](references/other-stacks.md): supertest, Go httptest, Spring MockMvc and how each is recorded by `qast exec`.
+- [references/endpoint-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-backend/references/endpoint-checklist.md): per-endpoint checklist from inventory to pagination.
+- [references/fastapi-httpx-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-backend/references/fastapi-httpx-patterns.md): fixtures, BOLA, authn matrix, validation, idempotency, concurrency, failure injection, integrations, live targets.
+- [references/other-stacks.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-backend/references/other-stacks.md): supertest, Go httptest, Spring MockMvc and how each is recorded by `qast exec`.

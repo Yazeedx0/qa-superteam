@@ -6,6 +6,8 @@ description: Use when summarizing QA results for developers, QA leads or release
 # QA reporting
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
+>
+> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
 
 ## Purpose
 
@@ -124,4 +126,4 @@ record, and limitations are stated. Do not produce more than the requested audie
 
 ## References
 
-- [references/annotated-report-example.md](references/annotated-report-example.md): an excerpt of report.md and the three audience summaries built from it, annotated, plus a rejected draft showing the banned phrasing.
+- [references/annotated-report-example.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-reporting/references/annotated-report-example.md): an excerpt of report.md and the three audience summaries built from it, annotated, plus a rejected draft showing the banned phrasing.
