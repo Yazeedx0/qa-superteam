@@ -7,7 +7,7 @@ description: Use when assessing or improving unit-level tests - finds meaningful
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
 >
-> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
+> The `references/` files this skill names ship only with the full plugin, not with this edition (the plugin directory's size limit). Work from this file; do not look for them elsewhere.
 
 ## Purpose
 
@@ -40,7 +40,7 @@ Do not use when:
 
 - `qast doctor`: `project-python`, `pytest`, `coverage`, `hypothesis`, `vitest`, `jest`. pytest-cov is not listed; check it with `<project python> -c "import pytest_cov"`.
 - Run tests: `qast exec pytest|vitest|jest --group <g> --label <l> -- <args>`; Go and others via JUnit XML: `qast exec junit --report <xml> -- <cmd>`; `qast exec command` (exit code only) as a last resort.
-- Coverage, exact recipes in [references/coverage-measurement.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-unit/references/coverage-measurement.md):
+- Coverage, exact recipes in `references/coverage-measurement.md`:
   - pytest-cov: write `.qa-superteam/coveragerc` (env-substituted output paths), then `qast exec pytest --group existing-suite --label unit-coverage -- --cov --cov-config=.qa-superteam/coveragerc --cov-report=json --cov-report=term-missing <tests>`;
   - coverage.py without pytest-cov, vitest/jest (istanbul `json-summary`), go test: two-step recipes in the reference.
   - No tool: coverage is **not measured**. `qast run note --kind limitation "coverage not measured: <tool> unavailable"`. Do not install packages into the user's environment unless they ask; quote the install hint from `qast doctor`.
@@ -51,9 +51,9 @@ Do not use when:
 1. **Select units by risk.** From risks/impact/critical paths pick at most ~8 units: arithmetic on money, boundaries and limits, time, parsing/normalisation, authorisation predicates, state transitions. Write down why each was chosen and what was excluded.
 2. **Behaviour inventory per unit** (technique names as in `qa-test-design`): equivalence classes, boundaries (min-1, min, max, max+1, zero, empty, null), error paths, state transitions, rounding/precision, time edges (DST, month end, leap day, time zones), idempotence and ordering. Each item gets an oracle and its source.
 3. **Existing suite first, once per run** (`--group existing-suite`; reuse the run's execution if one exists, unless you need it again with coverage — then tag the coverage run `--group coverage`), with branch coverage when a tool exists. Read missing lines/branches only inside the selected units; ignore the global percentage while hunting gaps.
-4. **Mutation thinking.** For every risky decision list the plausible mutants (`>=`→`>`, `and`→`or`, sign flip, dropped clause, swapped arguments, `ceil`→`floor`, early return) and name the existing assertion that would fail. None ⇒ gap. Mutation tools only if already installed and only in a throwaway copy: [references/mutation-thinking.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-unit/references/mutation-thinking.md).
-5. **Audit assertion quality** of the tests touching those units: [references/assertion-quality-and-smells.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-unit/references/assertion-quality-and-smells.md). A covered line guarded by a weak oracle counts as a gap.
-6. **Design tests:** one behaviour per test, parametrized boundaries with readable ids, exact expected values from the oracle source, error type *and* message matched, injected clocks/randomness instead of sleeps. Patterns: [references/framework-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-unit/references/framework-patterns.md).
+4. **Mutation thinking.** For every risky decision list the plausible mutants (`>=`→`>`, `and`→`or`, sign flip, dropped clause, swapped arguments, `ceil`→`floor`, early return) and name the existing assertion that would fail. None ⇒ gap. Mutation tools only if already installed and only in a throwaway copy: `references/mutation-thinking.md`.
+5. **Audit assertion quality** of the tests touching those units: `references/assertion-quality-and-smells.md`. A covered line guarded by a weak oracle counts as a gap.
+6. **Design tests:** one behaviour per test, parametrized boundaries with readable ids, exact expected values from the oracle source, error type *and* message matched, injected clocks/randomness instead of sleeps. Patterns: `references/framework-patterns.md`.
 7. **Write or propose.** `write_tests = true`: new files only under `test_dir`, unique basenames (`test_qa_<unit>.py`, pytest's default import mode rejects duplicate basenames), reuse existing fixtures, no new frameworks or plugins. Otherwise write self-contained probes in `<run dir>/probes/`, execute them, and record the durable cases as `origin: "proposed"` with code and oracle.
 8. **Execute** the new tests: `qast exec pytest --group <plan group> --label qa-unit -- <files>` (or the matching adapter).
 9. **Classify every non-PASS.** FAILED against a stated requirement ⇒ candidate product defect. FAILED against an inferred oracle ⇒ ambiguity to record, not a defect. ERROR ⇒ your test is broken: fix your own new test (at most twice), never an existing one.
@@ -92,7 +92,7 @@ Do not use when:
 
 ## References
 
-- [references/coverage-measurement.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-unit/references/coverage-measurement.md): exact coverage recipes per tool, reading the numbers, known pitfalls.
-- [references/framework-patterns.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-unit/references/framework-patterns.md): pytest, vitest/jest and go test patterns for boundaries, errors, time, randomness, properties.
-- [references/assertion-quality-and-smells.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-unit/references/assertion-quality-and-smells.md): weak-oracle catalogue and test smells with fixes.
-- [references/mutation-thinking.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-unit/references/mutation-thinking.md): mutant operators, manual mutation review, safe use of mutation tools.
+- `references/coverage-measurement.md`: exact coverage recipes per tool, reading the numbers, known pitfalls.
+- `references/framework-patterns.md`: pytest, vitest/jest and go test patterns for boundaries, errors, time, randomness, properties.
+- `references/assertion-quality-and-smells.md`: weak-oracle catalogue and test smells with fixes.
+- `references/mutation-thinking.md`: mutant operators, manual mutation review, safe use of mutation tools.

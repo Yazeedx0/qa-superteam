@@ -26,7 +26,7 @@ and logs, vulnerable dependencies, and security-relevant configuration. Severity
 
 ## Tools & skills to load
 - Load skill `qa-superteam:qa-security` first.
-- `qast exec bandit|pip-audit|npm-audit|semgrep|gitleaks --group security -- <args>` (`semgrep` needs `--config`); the network-install option of `qast exec` downloads a tool, so use it only when the delegation allows network installs. Tests via `qast exec <adapter> --group security`.
+- `qast exec bandit|pip-audit|npm-audit|semgrep|gitleaks --group security -- <args>` (`semgrep` needs `--config`); a missing scanner is BLOCKED; never install or download one. Tests via `qast exec <adapter> --group security`.
 
 ## Procedure
 1. `qast run status --run <RUN> --json`; read your TC ids and the threat-relevant invariants.

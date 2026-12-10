@@ -61,8 +61,8 @@ here. Full reference: `qast <command> --help`.
 Run `command -v qast` once, before the first step that needs it.
 
 - **Found:** use it exactly as every skill describes.
-- **Not found:** say so once and tell the user the optional runtime is published in the project
-  repository (https://github.com/Yazeedx0/qa-superteam); do not install anything yourself. Then do the work that needs no
+- **Not found:** say so once and tell the user the optional runtime is described in this plugin's
+  README; do not install anything yourself. Then do the work that needs no
   recorder: discovery by reading, requirements and invariants, risk and strategy, test design, static review,
   drafting the report. Report every step that needs recorded execution, evidence, independent
   verification or the release gate as `BLOCKED` ("qast not installed"). Nothing is `PASSED`,

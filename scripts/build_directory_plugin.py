@@ -28,21 +28,23 @@ REPO_URL = "https://github.com/Yazeedx0/qa-superteam"
 SKIP_PARTS = {"__pycache__"}
 SKIP_DIRS = {Path("using-qa-superteam") / "scripts"}
 
-# The directory takes at most 500 KiB of text from an unverified organization. Reference files stay
-# in the repository and the skills link to them there; the router's orchestration and HANDOFF
-# contract ship, since agents and workflows read them on every run.
+# The directory takes at most 500 KiB of text from an unverified organization, so the skills'
+# reference files ship only with the full plugin; the router's orchestration and HANDOFF contract ship
+# here too, since agents and workflows read them on every run. Skills name the others as plain text:
+# a link to fetch them would be instructions from a server, which the directory refuses.
 TEXT_LIMIT = 500 * 1024
 KEEP_REFERENCES = {Path("using-qa-superteam") / "references"}
 REF_PATH = r"(?:\.\./)?(?:[\w-]+/)?references/[\w.-]+\.md"
 REF_PARTS_RE = re.compile(r"(?:\.\./)?(?:([\w-]+)/)?references/([\w.-]+\.md)")
-REF_LINK_TARGET_RE = re.compile(rf"\]\(({REF_PATH})\)")
-REF_BACKTICK_RE = re.compile(rf"(?<!\[)`({REF_PATH})`")
-MD_LINK_RE = re.compile(r"\[[^\]]*\]\([^)]*\)")
+REF_LINK_RE = re.compile(rf"\[[^\]]*\]\(({REF_PATH})(?:#[\w-]+)?\)")
+REF_CODE_RE = re.compile(rf"`({REF_PATH})`")
+CODE_SPAN_RE = re.compile(r"`[^`\n]*`")
 REF_NOTE = (
-    "> The reference files this skill links to are not bundled in this edition (the plugin directory's "
-    "size limit); the links open them in the project repository. Read one there only if web access is "
-    "allowed; otherwise work from this file."
+    "> The `references/` files this skill names ship only with the full plugin, not with this edition "
+    "(the plugin directory's size limit). Work from this file; do not look for them elsewhere."
 )
+# Skills and agents may name no web address but a local one in an example.
+URL_RE = re.compile(r"https?://(?!127\.0\.0\.1|localhost)")
 
 DESCRIPTION = (
     "An AI quality engineering team as instructions: risk-based QA skills and 12 specialist agents "
@@ -65,12 +67,12 @@ FINDING_QAST_OLD = """**Finding `qast`.** In Claude Code the plugin puts it on P
 Cursor, Gemini CLI, Copilot, OpenCode, ...) it ships inside this skill: run
 `scripts/qast` from this skill's folder, e.g. `.agents/skills/using-qa-superteam/scripts/qast doctor`,
 and use that path wherever a skill says `qast`. It needs Python 3.11+ and nothing else."""
-FINDING_QAST_NEW = f"""**`qast` is not bundled in this edition.** This edition contains the skills and agents only.
+FINDING_QAST_NEW = """**`qast` is not bundled in this edition.** This edition contains the skills and agents only.
 Run `command -v qast` once, before the first step that needs it.
 
 - **Found:** use it exactly as every skill describes.
-- **Not found:** say so once and tell the user the optional runtime is published in the project
-  repository ({REPO_URL}); do not install anything yourself. Then do the work that needs no
+- **Not found:** say so once and tell the user the optional runtime is described in this plugin's
+  README; do not install anything yourself. Then do the work that needs no
   recorder: discovery by reading, requirements and invariants, risk and strategy, test design, static review,
   drafting the report. Report every step that needs recorded execution, evidence, independent
   verification or the release gate as `BLOCKED` ("qast not installed"). Nothing is `PASSED`,
@@ -80,14 +82,19 @@ Run `command -v qast` once, before the first step that needs it.
 
 RESUME_OLD = " (this also re-enables the\nguard hook)"
 
-# `--via-uvx` is a real qast flag; the directory scanner treats naming package launchers as a risk.
-UVX_REPLACEMENTS = [
+# `--via-uvx` is a real qast flag that downloads a scanner. The directory refuses plugins that fetch or
+# run packages from the network without review, so this edition never installs or downloads a tool.
+NETWORK_INSTALL_REPLACEMENTS = [
     ("`--via-uvx` downloads the scanner from the network;\nuse it only if the user agrees.",
-     "the network-install option of `qast exec` downloads the scanner;\nuse it only if the user agrees."),
+     "Never install or\ndownload a scanner yourself."),
     ("Use `--via-uvx`, which\ndownloads the tool, only with the user's OK.",
-     "Use the network-install option of `qast exec`, which\ndownloads the tool, only with the user's OK."),
+     "Never install or download\nthe tool yourself."),
     ("`--via-uvx` downloads a tool, so use it only when the delegation allows network installs.",
-     "the network-install option of `qast exec` downloads a tool, so use it only when the delegation allows network installs."),
+     "a missing scanner is BLOCKED; never install or download one."),
+    # The stdlib differ lives in a reference file this edition does not ship.
+    ("otherwise the stdlib `openapi_diff.py` from [references/spec-comparison.md](references/spec-comparison.md). "
+     "Never download tools through a package launcher unasked.",
+     "otherwise compare the specs by reading them. Never install or download a tool."),
 ]
 
 LEAD_OLD = '`"$(dirname "$(dirname "$(command -v qast)")")/skills/<workflow>/SKILL.md"` (default `full-audit`)'
@@ -97,7 +104,10 @@ LEAD_NEW = (
 )
 
 # Anything that must not survive into the directory edition.
-FORBIDDEN = ("scripts/qast", "on PATH in Claude Code", "uvx", "npx", "CLAUDE_PLUGIN_ROOT", "guard hook", "$(dirname")
+FORBIDDEN = (
+    "scripts/qast", "on PATH in Claude Code", "uvx", "npx", "CLAUDE_PLUGIN_ROOT", "guard hook", "$(dirname",
+    "network-install", "web access",
+)
 
 README_TEMPLATE = """# QA Superteam (directory edition)
 
@@ -116,8 +126,8 @@ specialist agents' judgment. Start with `/qa-superteam:full-audit`, `/qa-superte
 `/qa-superteam:test-feature` or ask for QA in plain words; the `using-qa-superteam` skill routes it.
 
 The skills' reference files (stack-specific patterns, templates, catalogues and worked examples)
-are not bundled, to keep this edition within the plugin directory's size limit. Each skill links
-to them in the project repository, and the full plugin there ships them.
+are not bundled, to keep this edition within the plugin directory's size limit. The skills work
+without them; the full plugin in the project repository ships them.
 
 ## What needs the optional `qast` runtime
 
@@ -158,35 +168,30 @@ def lean_agent_text(name: str, text: str) -> str:
     return text
 
 
-def reference_url(owner: str, path: str, where: str) -> str | None:
-    """Repository URL for a reference this edition does not ship; None when it ships."""
+def dropped_reference(owner: str, path: str, where: str) -> bool:
+    """True for a reference this edition does not ship. owner is the skill a bare `references/` is in."""
     m = REF_PARTS_RE.fullmatch(path)
     rel = Path(m.group(1) or owner) / "references"
     if rel in KEEP_REFERENCES:
-        return None
+        return False
     if not (ROOT / "skills" / rel / m.group(2)).is_file():
-        raise SystemExit(f"build_directory_plugin: {where} links to missing skills/{rel.as_posix()}/{m.group(2)}")
-    return f"{REPO_URL}/blob/main/skills/{rel.as_posix()}/{m.group(2)}"
+        raise SystemExit(f"build_directory_plugin: {where} names missing skills/{rel.as_posix()}/{m.group(2)}")
+    return True
 
 
-def link_references(owner: str, text: str, where: str) -> str:
-    """Point links to references that do not ship at the repository; REF_NOTE in a SKILL.md if any did."""
+def unlink_references(owner: str, text: str, where: str) -> str:
+    """Turn links to references this edition does not ship into plain names; REF_NOTE in a SKILL.md naming any."""
 
-    def target(m: re.Match) -> str:
-        url = reference_url(owner, m.group(1), where)
-        return m.group(0) if url is None else f"]({url})"
+    def link(m: re.Match) -> str:
+        return f"`{m.group(1)}`" if dropped_reference(owner, m.group(1), where) else m.group(0)
 
-    def backtick(m: re.Match) -> str:
-        url = reference_url(owner, m.group(1), where)
-        return m.group(0) if url is None else f"[{m.group(0)}]({url})"
-
-    new = REF_BACKTICK_RE.sub(backtick, REF_LINK_TARGET_RE.sub(target, text))
-    for m in REF_PARTS_RE.finditer(MD_LINK_RE.sub("", new)):
-        if reference_url(owner, m.group(0), where) is not None:
-            raise SystemExit(f"build_directory_plugin: {where} names {m.group(0)} outside a link or backticks")
-    if new != text and where.endswith("SKILL.md"):
-        if new.count(SKILL_NOTE) != 1:
-            raise SystemExit(f"build_directory_plugin: {where} has no qast note to put the reference note after")
+    new = REF_LINK_RE.sub(link, text)
+    for m in REF_PARTS_RE.finditer(CODE_SPAN_RE.sub("", new)):
+        if dropped_reference(owner, m.group(0), where):
+            raise SystemExit(f"build_directory_plugin: {where} names {m.group(0)} outside backticks")
+    if any(dropped_reference(owner, m.group(1), where) for m in REF_CODE_RE.finditer(new)):
+        if not where.endswith("SKILL.md") or new.count(SKILL_NOTE) != 1:
+            raise SystemExit(f"build_directory_plugin: {where} names a reference this edition does not ship")
         new = new.replace(SKILL_NOTE, SKILL_NOTE + "\n>\n" + REF_NOTE)
     return new
 
@@ -215,17 +220,17 @@ def expected() -> dict[Path, bytes]:
         data = src.read_bytes()
         if src.suffix == ".md":
             text = lean_skill_text(rel, data.decode("utf-8"))
-            for old, new in UVX_REPLACEMENTS:
+            for old, new in NETWORK_INSTALL_REPLACEMENTS:
                 text = text.replace(old, new)
-            text = link_references(rel.parts[0], text, f"skills/{rel.as_posix()}")
+            text = unlink_references(rel.parts[0], text, f"skills/{rel.as_posix()}")
             data = text.encode("utf-8")
         files[OUT / "skills" / rel] = data
     for src in sorted((ROOT / "agents").glob("*.md")):
         text = lean_agent_text(src.name, src.read_text(encoding="utf-8"))
-        for old, new in UVX_REPLACEMENTS:
+        for old, new in NETWORK_INSTALL_REPLACEMENTS:
             text = text.replace(old, new)
         # Agents name references through the using-qa-superteam skill they load first.
-        text = link_references("using-qa-superteam", text, f"agents/{src.name}")
+        text = unlink_references("using-qa-superteam", text, f"agents/{src.name}")
         files[OUT / "agents" / src.name] = text.encode("utf-8")
     for path, data in files.items():
         if path.suffix == ".md" or path.name == "plugin.json":
@@ -233,6 +238,9 @@ def expected() -> dict[Path, bytes]:
             for bad in FORBIDDEN:
                 if bad in text:
                     raise SystemExit(f"build_directory_plugin: {path.relative_to(ROOT)} still contains {bad!r}")
+            if path.is_relative_to(OUT / "skills") or path.is_relative_to(OUT / "agents"):
+                if URL_RE.search(text):
+                    raise SystemExit(f"build_directory_plugin: {path.relative_to(ROOT)} names a web address")
     size = sum(len(data) for data in files.values())
     if size > TEXT_LIMIT:
         raise SystemExit(f"build_directory_plugin: {size} bytes of text, over the directory's {TEXT_LIMIT} (500 KiB)")

@@ -7,7 +7,7 @@ description: Use when expected behaviour must be established from PRDs, tickets,
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
 >
-> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
+> The `references/` files this skill names ship only with the full plugin, not with this edition (the plugin directory's size limit). Work from this file; do not look for them elsewhere.
 
 ## Purpose
 
@@ -59,8 +59,8 @@ Write the JSON to `<run dir>/drafts/requirements.json` (`<run dir>` = `.qa-super
    | `conflicting` | two sources disagree: cite both, describe the difference in `open_questions`, pick no winner | observed |
 
 4. **Acceptance criteria** for each `stated`/`inferred` requirement: Given/When/Then with concrete values and an observable outcome (status code, returned value, persisted state, message), plus the negative clause the source implies ("...and the balance is unchanged").
-5. **Business invariants.** Use [references/invariant-catalogue.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-requirements/references/invariant-catalogue.md) to find properties that must hold after every operation. Each gets `statement`, `criticality` (policy severity definitions), an `oracle` written as an executable check (what to read, when, exact comparison), `components`, `sources`, `basis`. If no interface exposes the state, say so in the oracle and add a limitation note.
-6. **Ambiguity sweep** with [references/ambiguity-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-requirements/references/ambiguity-checklist.md). Each gap goes to `ambiguities` ("<REQ id>: <what is undefined>; blocks <tests>") and to the requirement's `open_questions`. State which part remains testable.
+5. **Business invariants.** Use `references/invariant-catalogue.md` to find properties that must hold after every operation. Each gets `statement`, `criticality` (policy severity definitions), an `oracle` written as an executable check (what to read, when, exact comparison), `components`, `sources`, `basis`. If no interface exposes the state, say so in the oracle and add a limitation note.
+6. **Ambiguity sweep** with `references/ambiguity-checklist.md`. Each gap goes to `ambiguities` ("<REQ id>: <what is undefined>; blocks <tests>") and to the requirement's `open_questions`. State which part remains testable.
 7. **Never resolve a gap yourself.** Do not choose a threshold, rounding mode, limit, error code or timeout the sources do not give, and do not borrow one from a neighbouring rule. If code implements a value, record it as observed implementation behaviour in `open_questions` ("code rejects amounts above 50,000 at `limits.py:88`; is this the intended threshold?") and keep the status `ambiguous` or `inferred`. An assumption needed to proceed goes in `assumptions` with `impact_if_wrong`.
 8. **Dependencies.** Fill `depends_on` where one requirement's outcome depends on another (fee depends on rounding; refund depends on order state).
 9. **Priority** = severity of a violation per the policy `[severity_definitions]`: money, security, data loss and legal exposure are `critical`.
@@ -106,5 +106,5 @@ Assumptions adopted: <statement> — impact if wrong: <...>
 
 ## References
 
-- [references/invariant-catalogue.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-requirements/references/invariant-catalogue.md): conservation, non-negativity, uniqueness, idempotency, ownership/tenancy, monotonic state machines, referential integrity, atomicity, displayed = charged, AI-system invariants; each with oracle, failure patterns and how to exercise it.
-- [references/ambiguity-checklist.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-requirements/references/ambiguity-checklist.md): vague words, the gap checklist, conflict patterns and how to record them.
+- `references/invariant-catalogue.md`: conservation, non-negativity, uniqueness, idempotency, ownership/tenancy, monotonic state machines, referential integrity, atomicity, displayed = charged, AI-system invariants; each with oracle, failure patterns and how to exercise it.
+- `references/ambiguity-checklist.md`: vague words, the gap checklist, conflict patterns and how to record them.

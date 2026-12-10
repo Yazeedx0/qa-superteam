@@ -52,8 +52,8 @@ Run the scanners that apply (all with `--group security`):
 - `qast exec semgrep --group security --config <local rules file or pack> -- <paths>`, if a rules config is available.
 - `qast exec gitleaks --group security` (output is redacted; never print a secret value).
 
-A missing scanner gives a BLOCKED execution. Report the install hint. Use the network-install option of `qast exec`, which
-downloads the tool, only with the user's OK. Mandatory: `qast exec <adapter> --group existing-suite -- <paths>`.
+A missing scanner gives a BLOCKED execution. Report the install hint. Never install or download
+the tool yourself. Mandatory: `qast exec <adapter> --group existing-suite -- <paths>`.
 
 ## Phase H — Triage, manual review, confirmation
 

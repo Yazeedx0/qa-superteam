@@ -15,8 +15,8 @@ specialist agents' judgment. Start with `/qa-superteam:full-audit`, `/qa-superte
 `/qa-superteam:test-feature` or ask for QA in plain words; the `using-qa-superteam` skill routes it.
 
 The skills' reference files (stack-specific patterns, templates, catalogues and worked examples)
-are not bundled, to keep this edition within the plugin directory's size limit. Each skill links
-to them in the project repository, and the full plugin there ships them.
+are not bundled, to keep this edition within the plugin directory's size limit. The skills work
+without them; the full plugin in the project repository ships them.
 
 ## What needs the optional `qast` runtime
 

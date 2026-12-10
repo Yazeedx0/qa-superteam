@@ -7,7 +7,7 @@ description: Use when latency, throughput, concurrency or capacity matter - k6 a
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
 >
-> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
+> The `references/` files this skill names ship only with the full plugin, not with this edition (the plugin directory's size limit). Work from this file; do not look for them elsewhere.
 
 ## Purpose
 
@@ -36,7 +36,7 @@ Decline, and say what would make it possible:
 
 - Thresholds from an SLO, requirement or contract. If none exist, ask; otherwise derive
   provisional thresholds from a measured baseline and label them `assumed`
-  ([slo-thresholds.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-performance/references/slo-thresholds.md)).
+  (`references/slo-thresholds.md`).
 - A target you control: the app started locally on `127.0.0.1` with a disposable,
   realistically seeded database, or a non-production environment listed in `authorized_targets`.
 - `write_tests` and `test_dir` for scripts and tests (k6 scripts live under `test_dir`, e.g. `tests/qa/perf/`).
@@ -67,18 +67,18 @@ qast refuses a k6 script that does not read `__ENV.TARGET` or that hard-codes a 
 2. **Classify the target.** Local process you start / authorized non-production / anything
    else ⇒ stop and decline. For local runs, start the app on `127.0.0.1` with its own temp
    database and seed it to the data volume the question needs.
-3. **Deterministic checks first** ([db-performance.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-performance/references/db-performance.md)):
+3. **Deterministic checks first** (`references/db-performance.md`):
    N+1 detection by counting queries at 1 and N rows; `EXPLAIN` on hot queries for index use;
    unbounded queries (no `LIMIT`, no page-size cap); blocking I/O in async handlers. These
    give stable FAILED/PASSED results without load.
-4. **Write the k6 script** from [k6-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-performance/references/k6-template.md): base URL from
+4. **Write the k6 script** from `references/k6-template.md`: base URL from
    `__ENV.TARGET`, `checks` on every response, `thresholds` from step 1 with `name` tags,
    `scenarios` for the load model, a `default` function for smoke, and its own test data in `setup()`.
 5. **Smoke.** `--profile smoke` proves the script and endpoints work. Its threshold results
    come from about five requests and are **not** latency or capacity evidence; label them
    "functional check" everywhere they appear.
 6. **Load**, only with `allow_load_testing = true`, a non-production target and the
-   [environment-safeguards.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-performance/references/environment-safeguards.md) checklist done.
+   `references/environment-safeguards.md` checklist done.
    Judge the steady-state window; check error rate, dropped iterations and load-generator
    saturation before reading percentiles.
 7. **Micro-benchmarks** only if the project already uses `pytest-benchmark` (never add it):
@@ -126,7 +126,7 @@ qast refuses a k6 script that does not read `__ENV.TARGET` or that hard-codes a 
 
 ## References
 
-- [references/k6-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-performance/references/k6-template.md): verified script with checks, thresholds, scenarios and smoke support
-- [references/slo-thresholds.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-performance/references/slo-thresholds.md): SLO-based thresholds, reading p95/p99, load models
-- [references/environment-safeguards.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-performance/references/environment-safeguards.md): checklist before any load profile
-- [references/db-performance.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-performance/references/db-performance.md): query counting, EXPLAIN, benchmarks
+- `references/k6-template.md`: verified script with checks, thresholds, scenarios and smoke support
+- `references/slo-thresholds.md`: SLO-based thresholds, reading p95/p99, load models
+- `references/environment-safeguards.md`: checklist before any load profile
+- `references/db-performance.md`: query counting, EXPLAIN, benchmarks

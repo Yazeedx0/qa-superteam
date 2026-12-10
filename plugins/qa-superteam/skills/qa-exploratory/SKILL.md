@@ -7,7 +7,7 @@ description: Use when behaviour is unclear or a high-risk area has weak tests - 
 
 > `qast` is an optional command-line runtime that this edition does not bundle. If `command -v qast` finds nothing, follow *Tools* in the `using-qa-superteam` skill: report each `qast` step as BLOCKED (qast not installed) and continue with the work that needs no recorder.
 >
-> The reference files this skill links to are not bundled in this edition (the plugin directory's size limit); the links open them in the project repository. Read one there only if web access is allowed; otherwise work from this file.
+> The `references/` files this skill names ship only with the full plugin, not with this edition (the plugin directory's size limit). Work from this file; do not look for them elsewhere.
 
 ## Purpose
 
@@ -61,14 +61,14 @@ playwright); repeat a `command` probe with `qast exec` (same label, at most
 
 ## Method
 
-1. **Choose where to look.** Rank areas by risk: risk register, impact signals, invariants without tests, recent failures. Write 1-3 charters with [references/charter-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-exploratory/references/charter-template.md): mission ("Explore <target> with <resources> to discover <information>"), area, risk id, 2-5 falsifiable hypotheses, oracles, time-box, probe budget. Record each with `qast run note --kind decision` **before** the first probe.
+1. **Choose where to look.** Rank areas by risk: risk register, impact signals, invariants without tests, recent failures. Write 1-3 charters with `references/charter-template.md`: mission ("Explore <target> with <resources> to discover <information>"), area, risk id, 2-5 falsifiable hypotheses, oracles, time-box, probe budget. Record each with `qast run note --kind decision` **before** the first probe.
 2. **Name the oracles first.** Requirement sections, invariants, the product's own docs and error messages, consistency with comparable features (HICCUPPS). Without an oracle an observation is a question, not a bug.
 3. **Set up a disposable target.** In-process with a temp database where possible. If a server is needed, start it on `127.0.0.1` with throwaway data and stop it at the end. Never touch data you did not create.
-4. **Probe in short loops**: hypothesis -> probe -> observe -> compare with oracle -> choose the next probe from what you learned. Draw probes from [references/heuristics.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-exploratory/references/heuristics.md) (SFDPOT, CRUD, boundaries, interruptions, concurrency, unusual users, data-type attacks; API, UI and AI lists). Probe code lives:
+4. **Probe in short loops**: hypothesis -> probe -> observe -> compare with oracle -> choose the next probe from what you learned. Draw probes from `references/heuristics.md` (SFDPOT, CRUD, boundaries, interruptions, concurrency, unusual users, data-type attacks; API, UI and AI lists). Probe code lives:
    - with `write_tests = true`: pytest files under `permissions.test_dir` (e.g. `<test_dir>/test_explore_<area>.py`);
    - otherwise: throwaway files in the run directory `.qa-superteam/runs/<run-id>/probes/` (git-ignored QA output, never the project tree). Probes there build their own fixtures; project `conftest.py` files do not apply.
    Run every probe that might matter through `qast exec ... --group exploratory --label "<charter>/<probe>"`. A bare `curl` or REPL line is orientation only and is never cited as evidence.
-5. **Keep session notes** while probing: timestamped `OBS`, `Q`, `BUG?`, `IDEA`, `BLOCKED`, `TIME` lines ([references/session-report-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-exploratory/references/session-report-template.md)). Write what you saw separately from what you infer.
+5. **Keep session notes** while probing: timestamped `OBS`, `Q`, `BUG?`, `IDEA`, `BLOCKED`, `TIME` lines (`references/session-report-template.md`). Write what you saw separately from what you infer.
 6. **Disposition every interesting observation** before the session ends:
    - oracle violated, probe FAILED -> repeat it; consistent -> `qast finding add` with the execution and evidence ids, the requirement source and `reported_by` = your agent name; intermittent -> hand to `qa-bug-investigation`, claim nothing;
    - expectation ambiguous -> `qast run note --kind assumption` and a question for the product owner, not a finding;
@@ -113,6 +113,6 @@ playwright); repeat a `command` probe with `qast exec` (same label, at most
 
 ## References
 
-- [references/charter-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-exploratory/references/charter-template.md) - charter fields, good and weak examples
-- [references/heuristics.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-exploratory/references/heuristics.md) - heuristic catalogue with concrete probes for APIs, UIs and AI systems
-- [references/session-report-template.md](https://github.com/Yazeedx0/qa-superteam/blob/main/skills/qa-exploratory/references/session-report-template.md) - session notes format and debrief report
+- `references/charter-template.md` - charter fields, good and weak examples
+- `references/heuristics.md` - heuristic catalogue with concrete probes for APIs, UIs and AI systems
+- `references/session-report-template.md` - session notes format and debrief report
